@@ -1,0 +1,114 @@
+'use client'
+
+import { useState } from 'react'
+
+export default function StartupPage() {
+  const [formData, setFormData] = useState({
+    startup_name: '',
+    industry: '',
+    description: '',
+    services_offered: '',
+    services_needed: '',
+    funding_stage: '',
+    location: '',
+  })
+
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    })
+  }
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+
+    try {
+      const response = await fetch("http://127.0.0.1:5000/startup/create", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          ...formData,
+          owner_email: localStorage.getItem("userEmail"),
+        }),
+      })
+
+      const data = await response.json()
+      alert(data.message)
+    } catch (error) {
+      alert("Unable to connect to backend")
+    }
+  }
+
+  return (
+    <div className="max-w-3xl mx-auto p-8">
+      <h1 className="text-3xl font-bold mb-6">
+        Create Startup Profile
+      </h1>
+
+      <form onSubmit={handleSubmit} className="space-y-4">
+
+        <input
+          name="startup_name"
+          placeholder="Startup Name"
+          className="w-full border p-3 rounded"
+          onChange={handleChange}
+        />
+
+        <input
+          name="industry"
+          placeholder="Industry"
+          className="w-full border p-3 rounded"
+          onChange={handleChange}
+        />
+
+        <textarea
+          name="description"
+          placeholder="Description"
+          className="w-full border p-3 rounded"
+          onChange={handleChange}
+        />
+
+        <input
+          name="services_offered"
+          placeholder="Services Offered"
+          className="w-full border p-3 rounded"
+          onChange={handleChange}
+        />
+
+        <input
+          name="services_needed"
+          placeholder="Services Needed"
+          className="w-full border p-3 rounded"
+          onChange={handleChange}
+        />
+
+        <input
+          name="funding_stage"
+          placeholder="Funding Stage"
+          className="w-full border p-3 rounded"
+          onChange={handleChange}
+        />
+
+        <input
+          name="location"
+          placeholder="Location"
+          className="w-full border p-3 rounded"
+          onChange={handleChange}
+        />
+
+        <button
+          type="submit"
+          className="bg-blue-600 text-white px-6 py-3 rounded"
+        >
+          Save Startup
+        </button>
+
+      </form>
+    </div>
+  )
+}
