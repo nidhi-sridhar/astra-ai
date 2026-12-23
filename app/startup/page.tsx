@@ -1,10 +1,13 @@
 'use client'
+import { useEffect, useState } from "react"
+import { useRouter } from "next/navigation"
 
-import { useState } from 'react'
 
 export default function StartupPage() {
+  const router = useRouter()
   const [formData, setFormData] = useState({
     startup_name: '',
+    owner_email: '',
     industry: '',
     description: '',
     services_offered: '',
@@ -12,6 +15,18 @@ export default function StartupPage() {
     funding_stage: '',
     location: '',
   })
+
+ 
+  useEffect(() => {
+  const email = localStorage.getItem("userEmail")
+
+  if (email) {
+    setFormData((prev) => ({
+      ...prev,
+      owner_email: email,
+    }))
+  }
+}, [])
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -23,26 +38,32 @@ export default function StartupPage() {
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
+  e.preventDefault()
 
-    try {
-      const response = await fetch("http://127.0.0.1:5000/startup/create", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          ...formData,
-          owner_email: localStorage.getItem("userEmail"),
-        }),
-      })
+  try {
+    const response = await fetch("http://127.0.0.1:5000/startup/create", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        ...formData,
+        owner_email: localStorage.getItem("userEmail"),
+      }),
+    })
 
-      const data = await response.json()
+    const data = await response.json()
+
+    if (response.ok) {
       alert(data.message)
-    } catch (error) {
-      alert("Unable to connect to backend")
+      router.push("/dashboard")
+    } else {
+      alert(data.message || "Unable to create startup profile")
     }
+  } catch (error) {
+    alert("Unable to connect to backend")
   }
+}
 
   return (
     <div className="max-w-3xl mx-auto p-8">

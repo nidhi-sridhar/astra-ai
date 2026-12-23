@@ -4,18 +4,23 @@ startup_bp = Blueprint("startup", __name__)
 
 @startup_bp.route("/startup/create", methods=["POST"])
 def create_startup():
-
     db = current_app.config["db"]
-
     data = request.get_json()
+
+    def to_list(value):
+        if isinstance(value, list):
+            return value
+        if isinstance(value, str):
+            return [item.strip() for item in value.split(",") if item.strip()]
+        return []
 
     startup = {
         "startup_name": data.get("startup_name"),
-        "owner_email": data.get("owner_email"),
+        "owner_email": data.get("owner_email", "").strip().lower(),
         "industry": data.get("industry"),
         "description": data.get("description"),
-        "services_offered": data.get("services_offered"),
-        "services_needed": data.get("services_needed"),
+        "services_offered": to_list(data.get("services_offered")),
+        "services_needed": to_list(data.get("services_needed")),
         "funding_stage": data.get("funding_stage"),
         "location": data.get("location")
     }

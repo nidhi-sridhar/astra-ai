@@ -32,9 +32,14 @@ export default function DashboardPage() {
           `http://127.0.0.1:5000/startup/by-owner/${encodeURIComponent(email)}`
         )
 
-        if (!response.ok) {
-          throw new Error("Could not find startup")
-        }
+        if (response.status === 404) {
+  window.location.href = "/startup"
+  return
+}
+
+if (!response.ok) {
+  throw new Error("Could not load startup")
+}
 
         const startup = await response.json()
 
