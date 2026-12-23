@@ -127,7 +127,7 @@ export default function AnalyticsPage() {
         // Find current user's startup
         const startupResponse =
           await fetch(
-            `http://127.0.0.1:5000/startup/by-owner/${encodeURIComponent(email)}`
+            `https://astra-ai-backend-rfrz.onrender.com/startup/by-owner/${encodeURIComponent(email)}`
           )
 
         if (!startupResponse.ok) {
@@ -153,13 +153,13 @@ export default function AnalyticsPage() {
           recommendationResponse,
         ] = await Promise.all([
           fetch(
-            `http://127.0.0.1:5000/messages/${encodeURIComponent(startupName)}`
+            `https://astra-ai-backend-rfrz.onrender.com/messages/${encodeURIComponent(startupName)}`
           ),
           fetch(
-            `http://127.0.0.1:5000/collaboration/${encodeURIComponent(startupName)}`
+            `https://astra-ai-backend-rfrz.onrender.com/collaboration/${encodeURIComponent(startupName)}`
           ),
           fetch(
-            `http://127.0.0.1:5000/recommend/${encodeURIComponent(startupName)}`
+            `https://astra-ai-backend-rfrz.onrender.com/recommend/${encodeURIComponent(startupName)}`
           ),
         ])
 

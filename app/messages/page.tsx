@@ -89,7 +89,7 @@ export default function MessagesPage() {
 
         // Get current user's startup
         const startupResponse = await fetch(
-          `http://127.0.0.1:5000/startup/by-owner/${encodeURIComponent(email)}`
+          `https://astra-ai-backend-rfrz.onrender.com/startup/by-owner/${encodeURIComponent(email)}`
         )
 
         if (!startupResponse.ok) {
@@ -103,7 +103,7 @@ export default function MessagesPage() {
 
         // Get all startups
         const startupsResponse = await fetch(
-          'http://127.0.0.1:5000/startups'
+          'https://astra-ai-backend-rfrz.onrender.com/startups'
         )
 
         if (!startupsResponse.ok) {
@@ -117,7 +117,7 @@ export default function MessagesPage() {
 
         // Get all messages involving current startup
         const messagesResponse = await fetch(
-          `http://127.0.0.1:5000/messages/${encodeURIComponent(
+          `https://astra-ai-backend-rfrz.onrender.com/messages/${encodeURIComponent(
             startup.startup_name
           )}`
         )
@@ -282,7 +282,7 @@ export default function MessagesPage() {
       setSending(true)
 
       const response = await fetch(
-        'http://127.0.0.1:5000/message/send',
+        'https://astra-ai-backend-rfrz.onrender.com/message/send',
         {
           method: 'POST',
           headers: {

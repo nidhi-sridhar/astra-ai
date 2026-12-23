@@ -44,11 +44,11 @@ export default function StartupProfilePage() {
 
         if (startupName) {
           response = await fetch(
-            `http://127.0.0.1:5000/startup/${encodeURIComponent(startupName)}`
+            `https://astra-ai-backend-rfrz.onrender.com/startup/${encodeURIComponent(startupName)}`
           )
         } else {
           response = await fetch(
-            `http://127.0.0.1:5000/startup/by-owner/${encodeURIComponent(email)}`
+            `https://astra-ai-backend-rfrz.onrender.com/startup/by-owner/${encodeURIComponent(email)}`
           )
         }
 
@@ -143,7 +143,7 @@ export default function StartupProfilePage() {
 
       // Find the logged-in user's startup.
       const myStartupResponse = await fetch(
-        `http://127.0.0.1:5000/startup/by-owner/${encodeURIComponent(email)}`
+        `https://astra-ai-backend-rfrz.onrender.com/startup/by-owner/${encodeURIComponent(email)}`
       )
 
       if (!myStartupResponse.ok) {
@@ -159,7 +159,7 @@ export default function StartupProfilePage() {
       }
 
       const response = await fetch(
-        'http://127.0.0.1:5000/collaboration/request',
+        'https://astra-ai-backend-rfrz.onrender.com/collaboration/request',
         {
           method: 'POST',
           headers: {

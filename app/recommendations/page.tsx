@@ -6,7 +6,7 @@ export default function RecommendationsPage() {
   const [recommendations, setRecommendations] = useState<any[]>([])
 
   useEffect(() => {
-  fetch("http://127.0.0.1:5000/recommend/Astra AI")
+  fetch("https://astra-ai-backend-rfrz.onrender.com/recommend/Astra AI")
     .then((res) => res.json())
     .then((data) => {
       console.log(data)

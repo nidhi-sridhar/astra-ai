@@ -29,7 +29,7 @@ export default function DashboardPage() {
 
       try {
         const response = await fetch(
-          `http://127.0.0.1:5000/startup/by-owner/${encodeURIComponent(email)}`
+          `https://astra-ai-backend-rfrz.onrender.com/startup/by-owner/${encodeURIComponent(email)}`
         )
 
         if (response.status === 404) {

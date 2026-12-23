@@ -20,7 +20,7 @@ export function AnalyticsCards() {
         }
 
         const startupResponse = await fetch(
-          `http://127.0.0.1:5000/startup/by-owner/${encodeURIComponent(email)}`
+          `https://astra-ai-backend-rfrz.onrender.com/startup/by-owner/${encodeURIComponent(email)}`
         )
 
         if (!startupResponse.ok) {
@@ -30,7 +30,7 @@ export function AnalyticsCards() {
         const startup = await startupResponse.json()
 
         const statsResponse = await fetch(
-          `http://127.0.0.1:5000/dashboard/stats/${encodeURIComponent(
+          `https://astra-ai-backend-rfrz.onrender.com/dashboard/stats/${encodeURIComponent(
             startup.startup_name
           )}`
         )
@@ -123,7 +123,7 @@ export function RecentMessages() {
 
       try {
         const startupResponse = await fetch(
-          `http://127.0.0.1:5000/startup/by-owner/${encodeURIComponent(email)}`
+          `https://astra-ai-backend-rfrz.onrender.com/startup/by-owner/${encodeURIComponent(email)}`
         )
 
         if (!startupResponse.ok) {
@@ -133,7 +133,7 @@ export function RecentMessages() {
         const startup = await startupResponse.json()
 
         const response = await fetch(
-          `http://127.0.0.1:5000/messages/${encodeURIComponent(
+          `https://astra-ai-backend-rfrz.onrender.com/messages/${encodeURIComponent(
             startup.startup_name
           )}`
         )
@@ -201,7 +201,7 @@ export function CollaborationRequests() {
     }
 
     fetch(
-      `http://127.0.0.1:5000/startup/by-owner/${encodeURIComponent(email)}`
+      `https://astra-ai-backend-rfrz.onrender.com/startup/by-owner/${encodeURIComponent(email)}`
     )
       .then((res) => {
         if (!res.ok) {
@@ -212,7 +212,7 @@ export function CollaborationRequests() {
       })
       .then((startup) => {
         return fetch(
-          `http://127.0.0.1:5000/collaboration/${encodeURIComponent(
+          `https://astra-ai-backend-rfrz.onrender.com/collaboration/${encodeURIComponent(
             startup.startup_name
           )}`
         )
@@ -241,7 +241,7 @@ export function CollaborationRequests() {
 
     try {
       const startupResponse = await fetch(
-        `http://127.0.0.1:5000/startup/by-owner/${encodeURIComponent(email)}`
+        `https://astra-ai-backend-rfrz.onrender.com/startup/by-owner/${encodeURIComponent(email)}`
       )
 
       if (!startupResponse.ok) {
@@ -251,7 +251,7 @@ export function CollaborationRequests() {
       const startup = await startupResponse.json()
 
       const response = await fetch(
-        'http://127.0.0.1:5000/collaboration/update',
+        'https://astra-ai-backend-rfrz.onrender.com/collaboration/update',
         {
           method: 'POST',
           headers: {
@@ -359,7 +359,7 @@ export function ServiceRequests() {
 
         // Find the startup owned by the logged-in user.
         const startupResponse = await fetch(
-          `http://127.0.0.1:5000/startup/by-owner/${encodeURIComponent(
+          `https://astra-ai-backend-rfrz.onrender.com/startup/by-owner/${encodeURIComponent(
             email
           )}`
         )
@@ -372,7 +372,7 @@ export function ServiceRequests() {
 
         // Load pending requests sent to this startup.
         const response = await fetch(
-          `http://127.0.0.1:5000/marketplace/service-requests/${encodeURIComponent(
+          `https://astra-ai-backend-rfrz.onrender.com/marketplace/service-requests/${encodeURIComponent(
             startup.startup_name
           )}`
         )
@@ -403,7 +403,7 @@ export function ServiceRequests() {
   ) {
     try {
       const response = await fetch(
-        'http://127.0.0.1:5000/marketplace/service-request/update',
+        'https://astra-ai-backend-rfrz.onrender.com/marketplace/service-request/update',
         {
           method: 'POST',
           headers: {
@@ -533,7 +533,7 @@ export function AIRecommendationPreview() {
     }
 
     fetch(
-      `http://127.0.0.1:5000/recommend/${encodeURIComponent(
+      `https://astra-ai-backend-rfrz.onrender.com/recommend/${encodeURIComponent(
         startupName
       )}`
     )

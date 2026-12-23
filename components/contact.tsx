@@ -39,7 +39,7 @@ async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     message: formData.get("message"),
   }
 
-  const response = await fetch("http://127.0.0.1:5000/contact", {
+  const response = await fetch("https://astra-ai-backend-rfrz.onrender.com/contact", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",

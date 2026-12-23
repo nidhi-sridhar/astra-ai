@@ -36,7 +36,7 @@ export default function AIRecommendationsPage() {
          * This prevents us from hardcoding "Astra AI".
          */
         const startupResponse = await fetch(
-          `http://127.0.0.1:5000/startup/by-owner/${encodeURIComponent(
+          `https://astra-ai-backend-rfrz.onrender.com/startup/by-owner/${encodeURIComponent(
             email
           )}`
         )
@@ -67,7 +67,7 @@ export default function AIRecommendationsPage() {
          * matches for THIS startup.
          */
         const recommendationResponse = await fetch(
-          `http://127.0.0.1:5000/recommend/${encodeURIComponent(
+          `https://astra-ai-backend-rfrz.onrender.com/recommend/${encodeURIComponent(
             startup.startup_name
           )}`
         )

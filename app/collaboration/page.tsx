@@ -7,7 +7,7 @@ export default function CollaborationPage() {
   const [requests, setRequests] = useState<any[]>([])
 
   useEffect(() => {
-    fetch("http://127.0.0.1:5000/collaboration/HealthAI")
+    fetch("https://astra-ai-backend-rfrz.onrender.com/collaboration/HealthAI")
       .then((res) => res.json())
       .then((data) => {
         setRequests(data)
@@ -51,7 +51,7 @@ export default function CollaborationPage() {
     className="px-4 py-2 bg-green-600 text-white rounded-lg"
     onClick={async () => {
 
-      await fetch("http://127.0.0.1:5000/collaboration/update", {
+      await fetch("https://astra-ai-backend-rfrz.onrender.com/collaboration/update", {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
@@ -76,7 +76,7 @@ export default function CollaborationPage() {
     className="px-4 py-2 bg-red-600 text-white rounded-lg"
     onClick={async () => {
 
-      await fetch("http://127.0.0.1:5000/collaboration/update", {
+      await fetch("https://astra-ai-backend-rfrz.onrender.com/collaboration/update", {
         method: "POST",
         headers: {
           "Content-Type": "application/json"

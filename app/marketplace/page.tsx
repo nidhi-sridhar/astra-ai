@@ -35,7 +35,7 @@ export default function MarketplacePage() {
         setError('')
 
         const response = await fetch(
-          'http://127.0.0.1:5000/marketplace/services'
+          'https://astra-ai-backend-rfrz.onrender.com/marketplace/services'
         )
 
         if (!response.ok) {
@@ -332,7 +332,7 @@ export default function MarketplacePage() {
       }
 
       const response = await fetch(
-        "http://127.0.0.1:5000/marketplace/request-service",
+        "https://astra-ai-backend-rfrz.onrender.com/marketplace/request-service",
         {
           method: "POST",
           headers: {

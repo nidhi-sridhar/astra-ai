@@ -1,5 +1,6 @@
 'use client'
 
+import { API } from "@/lib/api";
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { Button } from '@/components/ui/button'
@@ -15,7 +16,7 @@ export default function LoginPage() {
   setLoading(true)
 
   try {
-    const response = await fetch("http://127.0.0.1:5000/login", {
+    const response = await fetch(`${API}/login`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
