@@ -136,23 +136,30 @@ export default function MessagesPage() {
         // automatically open that startup
         // --------------------------------------------------
 
-        const recipientEmail =
-          localStorage.getItem('messageRecipientEmail')
+       const recipientStartup =
+  localStorage.getItem('messageRecipientStartup')
 
-        if (recipientEmail) {
+if (recipientStartup) {
+  setSelectedStartup(recipientStartup)
+  localStorage.removeItem('messageRecipientStartup')
+} else {
+  const recipientEmail =
+    localStorage.getItem('messageRecipientEmail')
 
-          const recipient = startupData.find(
-            (item: Startup) =>
-              item.owner_email?.toLowerCase() ===
-              recipientEmail.toLowerCase()
-          )
+  if (recipientEmail) {
+    const recipient = startupData.find(
+      (item: Startup) =>
+        item.owner_email?.toLowerCase() ===
+        recipientEmail.toLowerCase()
+    )
 
-          if (recipient) {
-            setSelectedStartup(recipient.startup_name)
-          }
+    if (recipient) {
+      setSelectedStartup(recipient.startup_name)
+    }
 
-          localStorage.removeItem('messageRecipientEmail')
-        }
+    localStorage.removeItem('messageRecipientEmail')
+  }
+}
 
       } catch (err) {
 

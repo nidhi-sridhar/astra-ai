@@ -123,26 +123,25 @@ export default function NotificationsPage() {
       const realNotifications: Notification[] = []
 
       // -------------------------
-      // MESSAGES
-      // -------------------------
-      messages.forEach((msg: any, index: number) => {
-        const id = `message-${msg.from_startup}-${msg.message}-${index}`
+// MESSAGES
+// -------------------------
+messages.forEach((msg: any, index: number) => {
+  const id = `message-${msg.from_startup}-${msg.message}-${index}`
 
-        if (!savedDeletedState[id]) {
-          realNotifications.push({
-            id,
-            type: 'message',
-            title: `New Message from ${msg.from_startup}`,
-            description: msg.message,
-            actor: msg.from_startup,
-            actorAvatar: '💬',
-            timestamp: 'Recent',
-            read: !!savedReadState[id],
-            actionUrl: '/messages',
-          })
-        }
-      })
-
+  if (!savedDeletedState[id]) {
+    realNotifications.push({
+      id,
+      type: 'message',
+      title: `New Message from ${msg.from_startup}`,
+      description: msg.message,
+      actor: msg.from_startup,
+      actorAvatar: '💬',
+      timestamp: 'Recent',
+      read: !!savedReadState[id],
+      actionUrl: '/messages',
+    })
+  }
+})
       // -------------------------
       // COLLABORATION REQUESTS
       // -------------------------
@@ -277,6 +276,45 @@ if (loading) {
     </AppLayout>
   )
 }
+const handleViewNotification = async (notification: Notification) => {
+  if (notification.type === 'message' && notification.actor) {
+    try {
+      const response = await fetch(
+        'https://astra-ai-backend-rfrz.onrender.com/startups'
+      )
+
+      if (!response.ok) {
+        throw new Error('Could not fetch startups')
+      }
+
+      const startups = await response.json()
+
+      const sender = startups.find(
+        (startup: any) =>
+          startup.startup_name?.toLowerCase() ===
+          notification.actor?.toLowerCase()
+      )
+
+      if (!sender?.owner_email) {
+        alert("Could not find the sender's startup profile.")
+        return
+      }
+
+      localStorage.setItem(
+  'messageRecipientStartup',
+  notification.actor
+)
+    } catch (error) {
+      console.error('Error opening notification:', error)
+      alert('Unable to open this conversation. Please try again.')
+      return
+    }
+  }
+
+  if (notification.actionUrl) {
+    window.location.href = notification.actionUrl
+  }
+}
   return (
     <AppLayout>
       <div className="h-full bg-background overflow-y-auto">
@@ -393,10 +431,13 @@ if (loading) {
                           </button>
                         )}
                         {notification.actionUrl && (
-                          <button className="text-xs text-primary hover:text-primary/80 font-medium transition-all">
-                            View
-                          </button>
-                        )}
+  <button
+    onClick={() => handleViewNotification(notification)}
+    className="text-xs text-primary hover:text-primary/80 font-medium transition-all"
+  >
+    View
+  </button>
+)}
                         <button
                           onClick={() => deleteNotification(notification.id)}
                           className="ml-auto text-xs text-muted-foreground hover:text-foreground transition-all"
