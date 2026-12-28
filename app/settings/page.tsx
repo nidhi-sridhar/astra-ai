@@ -56,6 +56,17 @@ export default function SettingsPage() {
   })
 
   const [darkMode, setDarkMode] = useState(false)
+  useEffect(() => {
+  const savedTheme = localStorage.getItem("theme")
+
+  if (savedTheme === "dark") {
+    setDarkMode(true)
+    document.documentElement.classList.add("dark")
+  } else {
+    setDarkMode(false)
+    document.documentElement.classList.remove("dark")
+  }
+}, [])
 
   const showMessage = (text: string) => {
     setMessage(text)
