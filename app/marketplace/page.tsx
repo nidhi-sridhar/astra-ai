@@ -105,15 +105,11 @@ export default function MarketplacePage() {
     })
   }, [services, searchTerm, selectedCategory])
 
-  const handleMessage = (providerEmail: string) => {
-    /*
-     * Store the recipient so the Messages page can open
-     * the correct conversation.
-     */
-    localStorage.setItem('messageRecipientEmail', providerEmail)
+  const handleMessage = (providerName: string) => {
+  localStorage.setItem('messageRecipientStartup', providerName)
 
-    window.location.href = '/messages'
-  }
+  window.location.href = '/messages'
+}
 
   if (loading) {
     return (
@@ -374,7 +370,7 @@ export default function MarketplacePage() {
                       variant="outline"
                       size="sm"
                       onClick={() =>
-                        handleMessage(service.provider_email)
+                        handleMessage(service.provider)
                       }
                     >
                       <MessageSquare className="size-4 mr-2" />
