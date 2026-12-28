@@ -277,38 +277,65 @@ export default function SettingsPage() {
   // --------------------------------
   // NOTIFICATIONS
   // --------------------------------
+ 
+  // --------------------------------
+  // NOTIFICATIONS
+  // --------------------------------
   const toggleNotification = async (
     key: keyof typeof notifications
   ) => {
+    const previous = notifications
+
     const updated = {
-      ...notifications,
-      [key]: !notifications[key],
+      ...previous,
+      [key]: !previous[key],
+    }
+
+    const email = localStorage.getItem("userEmail")
+
+    if (!email) {
+      showMessage("You are not logged in.")
+      return
     }
 
     setNotifications(updated)
 
-    const email = localStorage.getItem("userEmail")
-
-    if (!email) return
-
     try {
-      await fetch(`${API}/settings/notifications`, {
-        method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          email,
-          notifications: updated,
-        }),
-      })
+      const response = await fetch(
+        `${API}/settings/notifications`,
+        {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            email,
+            notifications: updated,
+          }),
+        }
+      )
 
-      showMessage("✓ Notification preference updated")
+      const data = await response.json()
+
+      if (!response.ok) {
+        throw new Error(
+          data.message || "Could not update notification setting."
+        )
+      }
+
+      showMessage("✓ Notification preference saved successfully!")
     } catch (error) {
       console.error(error)
-      showMessage("Could not update notification setting.")
+      setNotifications(previous)
+
+      showMessage(
+        error instanceof Error
+          ? error.message
+          : "Could not update notification setting."
+      )
     }
   }
+
 
   // --------------------------------
   // DARK MODE
@@ -658,16 +685,12 @@ export default function SettingsPage() {
                       </p>
 
                       <button
-                        type="button"
-                        onClick={() =>
-                          showMessage(
-                            "Session management will be added with authentication tokens."
-                          )
-                        }
-                        className="px-4 py-2 border border-border rounded-lg hover:bg-secondary"
-                      >
-                        View All Sessions
-                      </button>
+  type="button"
+  disabled
+  className="px-4 py-2 border border-border rounded-lg opacity-60 cursor-not-allowed"
+>
+  Coming Soon
+</button>
                     </div>
                   </div>
                 )}
@@ -844,49 +867,54 @@ export default function SettingsPage() {
                 )}
 
                 {/* ================= BILLING ================= */}
-                {activeTab === "billing" && (
-                  <div className="space-y-6">
-                    <h2 className="text-xl font-bold">
-                      Billing & Subscription
-                    </h2>
+                
+{/* ================= BILLING ================= */}
+{activeTab === "billing" && (
+  <div className="space-y-6">
+    <h2 className="text-xl font-bold">
+      Billing & Subscription
+    </h2>
 
-                    <div className="border border-border rounded-lg p-6">
-                      <h3 className="font-bold text-lg">
-                        Pro Plan
-                      </h3>
+    <div className="border border-border rounded-lg p-6">
+      <div className="flex items-center justify-between">
+        <div>
+          <h3 className="font-bold text-lg">
+            Free Demo Plan
+          </h3>
 
-                      <p className="text-sm text-muted-foreground mt-1">
-                        $99/month
-                      </p>
+          <p className="text-sm text-muted-foreground mt-1">
+            No active subscription
+          </p>
+        </div>
 
-                      <div className="mt-6 flex gap-3">
-                        <button
-                          type="button"
-                          onClick={() =>
-                            showMessage(
-                              "Invoice history will be available once billing is connected."
-                            )
-                          }
-                          className="px-4 py-2 border border-border rounded-lg hover:bg-secondary"
-                        >
-                          View Invoice History
-                        </button>
+        <span className="px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold">
+          DEMO
+        </span>
+      </div>
 
-                        <button
-                          type="button"
-                          onClick={() =>
-                            showMessage(
-                              "Subscription cancellation requires the billing provider to be connected."
-                            )
-                          }
-                          className="px-4 py-2 border border-red-600 text-red-600 rounded-lg"
-                        >
-                          Cancel Subscription
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                )}
+      <div className="mt-6 border-t border-border pt-5 space-y-4">
+        <div>
+          <p className="font-medium">
+            Invoice History
+          </p>
+          <p className="text-sm text-muted-foreground">
+            Coming Soon
+          </p>
+        </div>
+
+        <div>
+          <p className="font-medium">
+            Subscription Management
+          </p>
+          <p className="text-sm text-muted-foreground">
+            Billing integration is currently under development.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+)}
+
 
                 {/* ================= ACCOUNT ================= */}
                 {activeTab === "account" && (
