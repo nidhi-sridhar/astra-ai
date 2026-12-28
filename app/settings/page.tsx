@@ -277,7 +277,7 @@ export default function SettingsPage() {
   // --------------------------------
   // NOTIFICATIONS
   // --------------------------------
- 
+
   // --------------------------------
   // NOTIFICATIONS
   // --------------------------------
@@ -504,11 +504,10 @@ export default function SettingsPage() {
                         key={tab.id}
                         type="button"
                         onClick={() => setActiveTab(tab.id)}
-                        className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-all ${
-                          activeTab === tab.id
+                        className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-all ${activeTab === tab.id
                             ? "bg-primary text-primary-foreground"
                             : "text-foreground hover:bg-secondary"
-                        }`}
+                          }`}
                       >
                         <Icon className="size-4" />
                         {tab.label}
@@ -549,12 +548,12 @@ export default function SettingsPage() {
                               key === "email"
                                 ? "email"
                                 : key === "phone"
-                                ? "tel"
-                                : "text"
+                                  ? "tel"
+                                  : "text"
                             }
                             value={
                               profileData[
-                                key as keyof typeof profileData
+                              key as keyof typeof profileData
                               ]
                             }
                             onChange={(e) =>
@@ -627,53 +626,36 @@ export default function SettingsPage() {
                       </button>
                     </div>
 
-                    <div className="border border-border rounded-lg p-4">
-                      <h3 className="font-semibold mb-2">
-                        Two-Factor Authentication
-                      </h3>
+                    
+<div className="border border-border rounded-lg p-4">
+  <div className="flex items-center justify-between gap-3 mb-2">
+    <h3 className="font-semibold">
+      Two-Factor Authentication
+    </h3>
 
-                      <p className="text-sm text-muted-foreground mb-4">
-                        Add an extra layer of security to your account.
-                      </p>
+    <span className="px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold">
+      Coming Soon
+    </span>
+  </div>
 
-                      <button
-                        type="button"
-                        onClick={async () => {
-                          const email =
-                            localStorage.getItem("userEmail")
+  <p className="text-sm text-muted-foreground mb-4">
+    Add an extra layer of security to your account.
+    Email-based OTP verification is currently under development.
+  </p>
 
-                          if (!email) return
+  <button
+    type="button"
+    disabled
+    className="px-4 py-2 border border-border rounded-lg opacity-60 cursor-not-allowed"
+  >
+    Coming Soon
+  </button>
+</div>
 
-                          try {
-                            await fetch(
-                              `${API}/settings/security`,
-                              {
-                                method: "PUT",
-                                headers: {
-                                  "Content-Type":
-                                    "application/json",
-                                },
-                                body: JSON.stringify({
-                                  email,
-                                  twoFactorEnabled: true,
-                                }),
-                              }
-                            )
 
-                            showMessage(
-                              "✓ Two-factor authentication enabled"
-                            )
-                          } catch {
-                            showMessage(
-                              "Could not enable 2FA."
-                            )
-                          }
-                        }}
-                        className="px-4 py-2 border border-border rounded-lg hover:bg-secondary"
-                      >
-                        Enable 2FA
-                      </button>
-                    </div>
+                      
+
+                     
 
                     <div className="border border-border rounded-lg p-4">
                       <h3 className="font-semibold mb-2">
@@ -695,295 +677,289 @@ export default function SettingsPage() {
                   </div>
                 )}
 
-                {/* ================= PRIVACY ================= */}
-                {activeTab === "privacy" && (
-                  <div className="space-y-4">
-                    <h2 className="text-xl font-bold mb-6">
-                      Privacy Settings
-                    </h2>
+              {/* ================= PRIVACY ================= */}
+              {activeTab === "privacy" && (
+                <div className="space-y-4">
+                  <h2 className="text-xl font-bold mb-6">
+                    Privacy Settings
+                  </h2>
 
-                    {[
-                      [
-                        "profileVisibility",
-                        "Profile Visibility",
-                        "Allow other startups to view your profile",
-                      ],
-                      [
-                        "aiRecommendations",
-                        "AI Recommendations",
-                        "Allow AI to analyze and recommend partners",
-                      ],
-                      [
-                        "searchEngineIndexing",
-                        "Search Engine Indexing",
-                        "Allow search engines to index your profile",
-                      ],
-                      [
-                        "showEmail",
-                        "Show Email",
-                        "Display your email to potential partners",
-                      ],
-                    ].map(([key, title, description]) => (
+                  {[
+                    [
+                      "profileVisibility",
+                      "Profile Visibility",
+                      "Allow other startups to view your profile",
+                    ],
+                    [
+                      "aiRecommendations",
+                      "AI Recommendations",
+                      "Allow AI to analyze and recommend partners",
+                    ],
+                    [
+                      "searchEngineIndexing",
+                      "Search Engine Indexing",
+                      "Allow search engines to index your profile",
+                    ],
+                    [
+                      "showEmail",
+                      "Show Email",
+                      "Display your email to potential partners",
+                    ],
+                  ].map(([key, title, description]) => (
+                    <div
+                      key={key}
+                      className="flex items-center justify-between border border-border rounded-lg p-4"
+                    >
+                      <div>
+                        <h3 className="font-semibold">
+                          {title}
+                        </h3>
+
+                        <p className="text-sm text-muted-foreground">
+                          {description}
+                        </p>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() =>
+                          togglePrivacy(
+                            key as keyof typeof privacy
+                          )
+                        }
+                        className={`w-12 h-7 rounded-full relative ${privacy[
+                            key as keyof typeof privacy
+                          ]
+                            ? "bg-primary"
+                            : "bg-secondary"
+                          }`}
+                      >
+                        <div
+                          className={`absolute top-1 w-5 h-5 bg-white rounded-full transition-all ${privacy[
+                              key as keyof typeof privacy
+                            ]
+                              ? "right-1"
+                              : "left-1"
+                            }`}
+                        />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {/* ================= NOTIFICATIONS ================= */}
+              {activeTab === "notifications" && (
+                <div className="space-y-4">
+                  <h2 className="text-xl font-bold mb-6">
+                    Notification Preferences
+                  </h2>
+
+                  {Object.entries(notifications).map(
+                    ([key, value]) => (
                       <div
                         key={key}
                         className="flex items-center justify-between border border-border rounded-lg p-4"
                       >
                         <div>
-                          <h3 className="font-semibold">
-                            {title}
+                          <h3 className="font-semibold capitalize">
+                            {key.replace(
+                              /([A-Z])/g,
+                              " $1"
+                            )}
                           </h3>
 
                           <p className="text-sm text-muted-foreground">
-                            {description}
+                            Manage this notification preference.
                           </p>
                         </div>
 
                         <button
                           type="button"
                           onClick={() =>
-                            togglePrivacy(
-                              key as keyof typeof privacy
+                            toggleNotification(
+                              key as keyof typeof notifications
                             )
                           }
-                          className={`w-12 h-7 rounded-full relative ${
-                            privacy[
-                              key as keyof typeof privacy
-                            ]
+                          className={`w-12 h-7 rounded-full relative ${value
                               ? "bg-primary"
                               : "bg-secondary"
-                          }`}
+                            }`}
                         >
                           <div
-                            className={`absolute top-1 w-5 h-5 bg-white rounded-full transition-all ${
-                              privacy[
-                                key as keyof typeof privacy
-                              ]
+                            className={`absolute top-1 w-5 h-5 bg-white rounded-full ${value
                                 ? "right-1"
                                 : "left-1"
-                            }`}
+                              }`}
                           />
                         </button>
                       </div>
-                    ))}
-                  </div>
-                )}
+                    )
+                  )}
+                </div>
+              )}
 
-                {/* ================= NOTIFICATIONS ================= */}
-                {activeTab === "notifications" && (
-                  <div className="space-y-4">
-                    <h2 className="text-xl font-bold mb-6">
-                      Notification Preferences
-                    </h2>
+              {/* ================= APPEARANCE ================= */}
+              {activeTab === "appearance" && (
+                <div className="space-y-6">
+                  <h2 className="text-xl font-bold">
+                    Appearance
+                  </h2>
 
-                    {Object.entries(notifications).map(
-                      ([key, value]) => (
-                        <div
-                          key={key}
-                          className="flex items-center justify-between border border-border rounded-lg p-4"
-                        >
-                          <div>
-                            <h3 className="font-semibold capitalize">
-                              {key.replace(
-                                /([A-Z])/g,
-                                " $1"
-                              )}
-                            </h3>
-
-                            <p className="text-sm text-muted-foreground">
-                              Manage this notification preference.
-                            </p>
-                          </div>
-
-                          <button
-                            type="button"
-                            onClick={() =>
-                              toggleNotification(
-                                key as keyof typeof notifications
-                              )
-                            }
-                            className={`w-12 h-7 rounded-full relative ${
-                              value
-                                ? "bg-primary"
-                                : "bg-secondary"
-                            }`}
-                          >
-                            <div
-                              className={`absolute top-1 w-5 h-5 bg-white rounded-full ${
-                                value
-                                  ? "right-1"
-                                  : "left-1"
-                              }`}
-                            />
-                          </button>
-                        </div>
-                      )
-                    )}
-                  </div>
-                )}
-
-                {/* ================= APPEARANCE ================= */}
-                {activeTab === "appearance" && (
-                  <div className="space-y-6">
-                    <h2 className="text-xl font-bold">
-                      Appearance
-                    </h2>
-
-                    <div className="grid grid-cols-2 gap-4">
-                      <button
-                        type="button"
-                        onClick={() => changeTheme(false)}
-                        className={`p-6 border-2 rounded-lg ${
-                          !darkMode
-                            ? "border-primary bg-secondary"
-                            : "border-border"
+                  <div className="grid grid-cols-2 gap-4">
+                    <button
+                      type="button"
+                      onClick={() => changeTheme(false)}
+                      className={`p-6 border-2 rounded-lg ${!darkMode
+                          ? "border-primary bg-secondary"
+                          : "border-border"
                         }`}
-                      >
-                        <div className="text-3xl mb-2">
-                          ☀️
-                        </div>
-                        <span className="font-semibold">
-                          Light Mode
-                        </span>
-                      </button>
+                    >
+                      <div className="text-3xl mb-2">
+                        ☀️
+                      </div>
+                      <span className="font-semibold">
+                        Light Mode
+                      </span>
+                    </button>
 
-                      <button
-                        type="button"
-                        onClick={() => changeTheme(true)}
-                        className={`p-6 border-2 rounded-lg ${
-                          darkMode
-                            ? "border-primary bg-secondary"
-                            : "border-border"
+                    <button
+                      type="button"
+                      onClick={() => changeTheme(true)}
+                      className={`p-6 border-2 rounded-lg ${darkMode
+                          ? "border-primary bg-secondary"
+                          : "border-border"
                         }`}
-                      >
-                        <div className="text-3xl mb-2">
-                          🌙
-                        </div>
-                        <span className="font-semibold">
-                          Dark Mode
-                        </span>
-                      </button>
+                    >
+                      <div className="text-3xl mb-2">
+                        🌙
+                      </div>
+                      <span className="font-semibold">
+                        Dark Mode
+                      </span>
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {/* ================= BILLING ================= */}
+
+              {/* ================= BILLING ================= */}
+              {activeTab === "billing" && (
+                <div className="space-y-6">
+                  <h2 className="text-xl font-bold">
+                    Billing & Subscription
+                  </h2>
+
+                  <div className="border border-border rounded-lg p-6">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <h3 className="font-bold text-lg">
+                          Free Demo Plan
+                        </h3>
+
+                        <p className="text-sm text-muted-foreground mt-1">
+                          No active subscription
+                        </p>
+                      </div>
+
+                      <span className="px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold">
+                        DEMO
+                      </span>
+                    </div>
+
+                    <div className="mt-6 border-t border-border pt-5 space-y-4">
+                      <div>
+                        <p className="font-medium">
+                          Invoice History
+                        </p>
+                        <p className="text-sm text-muted-foreground">
+                          Coming Soon
+                        </p>
+                      </div>
+
+                      <div>
+                        <p className="font-medium">
+                          Subscription Management
+                        </p>
+                        <p className="text-sm text-muted-foreground">
+                          Billing integration is currently under development.
+                        </p>
+                      </div>
                     </div>
                   </div>
-                )}
-
-                {/* ================= BILLING ================= */}
-                
-{/* ================= BILLING ================= */}
-{activeTab === "billing" && (
-  <div className="space-y-6">
-    <h2 className="text-xl font-bold">
-      Billing & Subscription
-    </h2>
-
-    <div className="border border-border rounded-lg p-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h3 className="font-bold text-lg">
-            Free Demo Plan
-          </h3>
-
-          <p className="text-sm text-muted-foreground mt-1">
-            No active subscription
-          </p>
-        </div>
-
-        <span className="px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold">
-          DEMO
-        </span>
-      </div>
-
-      <div className="mt-6 border-t border-border pt-5 space-y-4">
-        <div>
-          <p className="font-medium">
-            Invoice History
-          </p>
-          <p className="text-sm text-muted-foreground">
-            Coming Soon
-          </p>
-        </div>
-
-        <div>
-          <p className="font-medium">
-            Subscription Management
-          </p>
-          <p className="text-sm text-muted-foreground">
-            Billing integration is currently under development.
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-)}
+                </div>
+              )}
 
 
-                {/* ================= ACCOUNT ================= */}
-                {activeTab === "account" && (
-                  <div className="space-y-4">
-                    <h2 className="text-xl font-bold mb-6">
-                      Account Management
-                    </h2>
+              {/* ================= ACCOUNT ================= */}
+              {activeTab === "account" && (
+                <div className="space-y-4">
+                  <h2 className="text-xl font-bold mb-6">
+                    Account Management
+                  </h2>
 
-                    <div className="border border-border rounded-lg p-4">
-                      <h3 className="font-semibold mb-2">
-                        Export Data
-                      </h3>
+                  <div className="border border-border rounded-lg p-4">
+                    <h3 className="font-semibold mb-2">
+                      Export Data
+                    </h3>
 
-                      <p className="text-sm text-muted-foreground mb-4">
-                        Download your account data.
-                      </p>
+                    <p className="text-sm text-muted-foreground mb-4">
+                      Download your account data.
+                    </p>
 
-                      <button
-                        type="button"
-                        onClick={exportData}
-                        className="px-4 py-2 border border-border rounded-lg hover:bg-secondary"
-                      >
-                        Export My Data
-                      </button>
-                    </div>
-
-                    <div className="border border-border rounded-lg p-4">
-                      <h3 className="font-semibold mb-2">
-                        Deactivate Account
-                      </h3>
-
-                      <p className="text-sm text-muted-foreground mb-4">
-                        Temporarily deactivate your account.
-                      </p>
-
-                      <button
-                        type="button"
-                        onClick={deactivateAccount}
-                        className="px-4 py-2 border border-amber-600 text-amber-600 rounded-lg"
-                      >
-                        Deactivate Account
-                      </button>
-                    </div>
-
-                    <div className="border border-red-600/30 rounded-lg p-4">
-                      <h3 className="font-semibold text-red-600 mb-2">
-                        Delete Account
-                      </h3>
-
-                      <p className="text-sm text-muted-foreground mb-4">
-                        Permanently delete your account and all associated data.
-                      </p>
-
-                      <button
-                        type="button"
-                        onClick={deleteAccount}
-                        className="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700"
-                      >
-                        Delete Account Permanently
-                      </button>
-                    </div>
+                    <button
+                      type="button"
+                      onClick={exportData}
+                      className="px-4 py-2 border border-border rounded-lg hover:bg-secondary"
+                    >
+                      Export My Data
+                    </button>
                   </div>
-                )}
 
-              </div>
+                  <div className="border border-border rounded-lg p-4">
+                    <h3 className="font-semibold mb-2">
+                      Deactivate Account
+                    </h3>
+
+                    <p className="text-sm text-muted-foreground mb-4">
+                      Temporarily deactivate your account.
+                    </p>
+
+                    <button
+                      type="button"
+                      onClick={deactivateAccount}
+                      className="px-4 py-2 border border-amber-600 text-amber-600 rounded-lg"
+                    >
+                      Deactivate Account
+                    </button>
+                  </div>
+
+                  <div className="border border-red-600/30 rounded-lg p-4">
+                    <h3 className="font-semibold text-red-600 mb-2">
+                      Delete Account
+                    </h3>
+
+                    <p className="text-sm text-muted-foreground mb-4">
+                      Permanently delete your account and all associated data.
+                    </p>
+
+                    <button
+                      type="button"
+                      onClick={deleteAccount}
+                      className="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700"
+                    >
+                      Delete Account Permanently
+                    </button>
+                  </div>
+                </div>
+              )}
+
             </div>
           </div>
         </div>
       </div>
-    </AppLayout>
+    </div>
+    </AppLayout >
   )
 }
